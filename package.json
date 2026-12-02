@@ -1,0 +1,27 @@
+{
+  "name": "anime-auction-arena",
+  "version": "1.0.0",
+  "description": "Anime character auction game with a central server",
+  "main": "main.js",
+  "scripts": {
+    "start": "node server.js",
+    "app": "electron .",
+    "dist:win": "electron-builder --win portable",
+    "apk:init": "cap add android",
+    "apk:sync": "cap sync android"
+  },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  },
+  "build": {
+    "appId": "com.animeauction.arena",
+    "productName": "Anime Auction Arena",
+    "files": ["main.js", "server.js", "public/**/*", "package.json"],
+    "win": { "target": "portable" }
+  }
+}
